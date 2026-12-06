@@ -1,0 +1,17 @@
+# getvinpassport.com — open to search engines and AI crawlers
+User-agent: *
+Disallow: /report.html
+
+User-agent: GPTBot
+Disallow: /report.html
+
+User-agent: OAI-SearchBot
+Disallow: /report.html
+
+User-agent: ClaudeBot
+Disallow: /report.html
+
+User-agent: PerplexityBot
+Disallow: /report.html
+
+Sitemap: https://getvinpassport.com/sitemap.xml

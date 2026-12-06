@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vehicle Report — GetVINPassport</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" style="text-decoration:none;">
+      <div class="brand-mark">VP</div>
+      <div>
+        <div class="brand-name">GetVINPassport</div>
+        <div class="brand-sub">VERIFIED CHINA EXPORT REPORTS</div>
+      </div>
+    </a>
+    <nav class="site-nav">
+      <a href="#how">How it works</a>
+      <a href="#trust">Trust levels</a>
+      <a href="index.html" class="nav-cta">New search</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- Search state -->
+  <section class="section" id="search-state">
+    <div class="wrap report-wrap">
+      <div class="verify-box" style="max-width: 620px; margin: 24px auto 0;">
+        <form id="verify-form">
+          <label for="code">PASSPORT CODE</label>
+          <input id="code" name="code" class="verify-input" maxlength="32" placeholder="32-character Passport Code" autocomplete="off" required />
+          <button type="submit" class="btn-verify">View Vehicle Report</button>
+          <div class="verify-hint">Sample: <code id="demo-code">VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA</code></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Not found state -->
+  <section class="section" id="notfound-state" style="display:none;">
+    <div class="wrap notfound">
+      <h2>Report not found</h2>
+      <p style="color: var(--ink-2);">This Passport Code does not match any issued report.<br />Check the code with your exporter — codes are 32 characters, letters and digits only.</p>
+    </div>
+  </section>
+
+  <!-- Report state -->
+  <section class="section" id="report-state" style="display:none;">
+    <div class="wrap report-wrap" id="report-body"><!-- rendered by JS --></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>GetVINPassport reports aggregate and verify information from exporters, documents and authorities. They do not constitute a warranty. Fields are labelled MERCHANT DECLARED / PLATFORM VERIFIED / AUTHORITY VERIFIED — always check the labels.</div>
+    <div class="footer-bottom">
+      <span>© 2026 GetVINPassport · Operated by Intent Engine (Shanghai) Technology Co., Ltd.</span>
+      <span>bd@intentengine.cn</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/**
+ * Demo report store — Phase 1 (self-owned vehicles only).
+ * In production this is served by the backend by passport code;
+ * the public payload is strictly whitelisted and VIN-masked.
+ */
+var DEMO_REPORTS = {
+  VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA: {
+    passportCode: "VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA",
+    issuedOn: "2026-12-03",
+    vehicle: {
+      make: "Toyota",
+      model: "Camry 2.5",
+      modelYear: 2023,
+      color: "White",
+      mileageKm: 68000,
+      fuelType: "Gasoline",
+      driveSide: "LHD",
+      vinMasked: "LSVFA49J••••0001",
+      trust: "MERCHANT DECLARED",
+      accidentHistory: "No major accident reported (Merchant Declared)"
+    },
+    inspection: {
+      label: "China Export Compliance Inspection (CMA/CNAS)",
+      standard: "WM/T 8-2022",
+      reportNo: "INS-2026-SH-00881",
+      result: "PASSED",
+      issuedOn: "2026-11-18",
+      validUntil: "2027-05-18",
+      trust: "AUTHORITY VERIFIED"
+    },
+    exportLicense: {
+      label: "MOFCOM Used-Vehicle Export License",
+      licenseNo: "ECL-SH-2026-30412",
+      status: "VERIFIED",
+      issuedOn: "2026-11-22",
+      trust: "AUTHORITY VERIFIED"
+    },
+    customs: {
+      label: "Customs Declaration & Bill of Lading",
+      declarationNo: "SH20261203XXXX",
+      blNo: "COSU612XXXX81",
+      releasedOn: "2026-12-01",
+      vessel: "MV Sample Star / V.2612E",
+      status: "RELEASED",
+      trust: "AUTHORITY VERIFIED"
+    },
+    vehcap: {
+      label: "Nigeria VehCAP Pre-Shipment Certification (SON)",
+      certNo: "VC-NG-2026-77321",
+      issuer: "CCIC (SON-authorised)",
+      issuedOn: "2026-11-25",
+      status: "VERIFIED",
+      trust: "AUTHORITY VERIFIED"
+    },
+    condition: {
+      photos: [
+        { slot: "Exterior", status: "PASSED quality check", trust: "MERCHANT DECLARED" },
+        { slot: "Interior", status: "PASSED quality check", trust: "MERCHANT DECLARED" },
+        { slot: "Engine bay", status: "PASSED quality check", trust: "MERCHANT DECLARED" },
+        { slot: "Odometer", status: "PASSED quality check", trust: "MERCHANT DECLARED" }
+      ],
+      walkaroundVideo: "Available on request from your exporter",
+      trust: "MERCHANT DECLARED"
+    },
+    milestones: [
+      { stage: "Archived in compliance system", month: "2026-11", trust: "PLATFORM VERIFIED" },
+      { stage: "Inspection passed", month: "2026-11", trust: "AUTHORITY VERIFIED" },
+      { stage: "Export license issued", month: "2026-11", trust: "AUTHORITY VERIFIED" },
+      { stage: "VehCAP issued", month: "2026-11", trust: "AUTHORITY VERIFIED" },
+      { stage: "Customs released", month: "2026-12", trust: "AUTHORITY VERIFIED" },
+      { stage: "Shipped to Lagos", month: "2026-12", trust: "AUTHORITY VERIFIED" }
+    ],
+    exporter: {
+      name: "Demo Verified Exporter Ltd.",
+      status: "PLATFORM VERIFIED company profile",
+      trust: "PLATFORM VERIFIED"
+    }
+  }
+};
+
+function pill(status) {
+  var cls = status === "VERIFIED" || status === "PASSED" || status === "RELEASED" ? "ok" : "pending";
+  return '<span class="status-pill ' + cls + '">' + status + "</span>";
+}
+function tierTag(t) {
+  var k = t.indexOf("AUTHORITY") === 0 ? "authority" : t.indexOf("PLATFORM") === 0 ? "platform" : "declared";
+  return '<span class="tier-tag ' + k + '">' + t + "</span>";
+}
+function kv(k, v) {
+  return '<div class="kv"><span>' + k + "</span><span>" + v + "</span></div>";
+}
+
+function renderReport(r) {
+  var html = "" +
+    '<div class="report-head">' +
+      "<h1>Vehicle Export Report</h1>" +
+      '<div class="mono">Passport Code: ' + r.passportCode + " · Issued " + r.issuedOn + " · VIN (masked): " + r.vehicle.vinMasked + "</div>" +
+    "</div>";
+
+  html += '<div class="report-grid">';
+  html += '<div class="card"><h3>Vehicle Identity ' + tierTag(r.vehicle.trust) + "</h3>" +
+    kv("Make / Model", r.vehicle.make + " " + r.vehicle.model) +
+    kv("Model year", r.vehicle.modelYear) +
+    kv("Colour", r.vehicle.color) +
+    kv("Mileage", r.vehicle.mileageKm.toLocaleString() + " km") +
+    kv("Fuel", r.vehicle.fuelType) +
+    kv("Steering", r.vehicle.driveSide) +
+    kv("Accident history", r.vehicle.accidentHistory) +
+    "</div>";
+
+  html += '<div class="card"><h3>' + r.inspection.label + " " + tierTag(r.inspection.trust) + "</h3>" +
+    kv("Standard", r.inspection.standard) +
+    kv("Report no.", r.inspection.reportNo) +
+    kv("Result", pill(r.inspection.result)) +
+    kv("Valid until", r.inspection.validUntil) +
+    "</div>";
+
+  html += '<div class="card"><h3>' + r.exportLicense.label + " " + tierTag(r.exportLicense.trust) + "</h3>" +
+    kv("License no.", r.exportLicense.licenseNo) +
+    kv("Status", pill(r.exportLicense.status)) +
+    kv("Issued", r.exportLicense.issuedOn) +
+    "</div>";
+
+  html += '<div class="card"><h3>' + r.vehcap.label + " " + tierTag(r.vehcap.trust) + "</h3>" +
+    kv("Certificate no.", r.vehcap.certNo) +
+    kv("Issuer", r.vehcap.issuer) +
+    kv("Status", pill(r.vehcap.status)) +
+    kv("Issued", r.vehcap.issuedOn) +
+    "</div>";
+
+  html += '<div class="card"><h3>' + r.customs.label + " " + tierTag(r.customs.trust) + "</h3>" +
+    kv("Declaration no.", r.customs.declarationNo) +
+    kv("B/L no.", r.customs.blNo) +
+    kv("Vessel", r.customs.vessel) +
+    kv("Status", pill(r.customs.status)) +
+    "</div>";
+
+  html += '<div class="card"><h3>Condition Media ' + tierTag(r.condition.trust) + "</h3>" +
+    r.condition.photos.map(function (p) {
+      return kv(p.slot, p.status + " · " + tierTag(p.trust));
+    }).join("") +
+    kv("Walkaround video", r.condition.walkaroundVideo) +
+    "</div>";
+
+  html += '<div class="card"><h3>Verified Exporter ' + tierTag(r.exporter.trust) + "</h3>" +
+    kv("Company", r.exporter.name) +
+    kv("Profile", r.exporter.status) +
+    "</div>";
+
+  html += "</div>";
+
+  html += '<div class="card" style="margin-top: 18px;"><h3>Export &amp; Shipping Milestones</h3>" +
+    r.milestones.map(function (m) {
+      return kv(m.month + " · " + m.stage, tierTag(m.trust));
+    }).join("") +
+    "</div>";
+
+  return html;
+}
+
+function init() {
+  var params = new URLSearchParams(window.location.search);
+  var code = (params.get("code") || "").trim().toUpperCase();
+  var searchState = document.getElementById("search-state");
+  var notfoundState = document.getElementById("notfound-state");
+  var reportState = document.getElementById("report-state");
+
+  document.getElementById("demo-code").addEventListener("click", function () {
+    document.getElementById("code").value = this.textContent.trim();
+  });
+
+  if (!code) {
+    searchState.style.display = "block";
+    return;
+  }
+
+  var report = DEMO_REPORTS[code];
+  if (!report) {
+    searchState.style.display = "none";
+    notfoundState.style.display = "block";
+    return;
+  }
+
+  searchState.style.display = "none";
+  reportState.style.display = "block";
+  document.getElementById("report-body").innerHTML = renderReport(report);
+}
+
+document.getElementById("verify-form").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var code = document.getElementById("code").value.trim().toUpperCase();
+  window.location.search = code ? "?code=" + encodeURIComponent(code) : "";
+});
+
+init();
+</script>
+</body>
+</html>

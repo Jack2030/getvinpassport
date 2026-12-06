@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GetVINPassport — Verified Reports for China-Exported Used Vehicles</title>
+<meta name="description" content="GetVINPassport delivers verified condition, compliance and logistics reports for used vehicles exported from China. Enter a Passport Code to check any vehicle before you buy." />
+<link rel="stylesheet" href="style.css" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "GetVINPassport",
+  "url": "https://getvinpassport.com",
+  "description": "Verified condition, compliance and logistics reports for used vehicles exported from China."
+}
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" style="text-decoration:none;">
+      <div class="brand-mark">VP</div>
+      <div>
+        <div class="brand-name">GetVINPassport</div>
+        <div class="brand-sub">VERIFIED CHINA EXPORT REPORTS</div>
+      </div>
+    </a>
+    <nav class="site-nav">
+      <a href="#how">How it works</a>
+      <a href="#trust">Trust levels</a>
+      <a href="report.html" class="nav-cta">Verify a vehicle</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-inner">
+        <div class="eyebrow">INDEPENDENT · NEUTRAL · VERIFIABLE</div>
+        <h1>Know the real story of any<br />China-exported vehicle</h1>
+        <p>Every report combines third-party inspection, official export licenses, customs records and destination certification — so overseas buyers see the facts, not just the seller's words.</p>
+
+        <div class="verify-box">
+          <form id="verify-form" action="report.html" method="get">
+            <label for="code">PASSPORT CODE (from your exporter)</label>
+            <input id="code" name="code" class="verify-input" maxlength="32" placeholder="32-character Passport Code" autocomplete="off" required />
+            <button type="submit" class="btn-verify">View Vehicle Report</button>
+          </form>
+          <div class="verify-hint">Try a sample report: <code id="demo-code">VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA</code></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="how">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">HOW IT WORKS</div>
+        <h2>From Chinese inspection to your hands</h2>
+        <p>Three steps — no accounts, no middlemen, no guesswork.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1 · Exporter archives the vehicle</h3>
+          <p>The Chinese exporter records the vehicle in the compliance system: VIN, condition photos &amp; video, third-party inspection and export documentation.</p>
+        </div>
+        <div class="card">
+          <h3>2 · A Passport Code is issued</h3>
+          <p>A unique, unguessable 32-character code is issued per vehicle. The VIN is never exposed by guessing — only the code opens the report.</p>
+        </div>
+        <div class="card">
+          <h3>3 · You verify before paying</h3>
+          <p>Enter the code here to see condition data, CMA/CNAS inspection, export license, customs clearance, VehCAP certification and shipping milestones.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tint" id="trust">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">TRUST LEVELS</div>
+        <h2>Every data point is labelled by its source</h2>
+        <p>We never mix seller claims with verified records. Each field in a report carries one of three labels.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card tier">
+          <div>
+            <span class="tier-tag declared">MERCHANT DECLARED</span>
+            <h3>Seller-provided</h3>
+            <p>Photos, videos and statements provided by the exporter. Useful context — but always shown separately from verified records.</p>
+          </div>
+        </div>
+        <div class="card tier">
+          <div>
+            <span class="tier-tag platform">PLATFORM VERIFIED</span>
+            <h3>Documents checked</h3>
+            <p>Originals uploaded and cross-checked by the platform: invoice consistency, document hashes and exporter identity.</p>
+          </div>
+        </div>
+        <div class="card tier">
+          <div>
+            <span class="tier-tag authority">AUTHORITY VERIFIED</span>
+            <h3>Official records</h3>
+            <p>Issued by third parties: CMA/CNAS inspection reports, MOFCOM export licenses, customs declarations, SON-authorised VehCAP certificates.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="kicker">FOR EXPORTERS</div>
+        <h2>Exporting from China?</h2>
+        <p>Give your overseas customers the confidence they keep asking for. Archive your vehicles in the ShouShuiBao compliance tool, get a Passport Code per vehicle, and share verified transparency instead of promises.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Why buyers ask for it</h3>
+          <p>Used-vehicle imports live or die on trust. A neutral report with authority-verified records reduces disputes, speeds clearance decisions and supports better prices.</p>
+        </div>
+        <div class="card">
+          <h3>Get started</h3>
+          <p>Contact <strong>bd@intentengine.cn</strong> to onboard your export inventory. Operated by Intent Engine (Shanghai) Technology Co., Ltd.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>GetVINPassport — an independent vehicle report service for China-exported used vehicles. Reports aggregate and verify information; they do not constitute a warranty of merchantability.</div>
+    <div class="footer-bottom">
+      <span>© 2026 GetVINPassport · Operated by Intent Engine (Shanghai) Technology Co., Ltd.</span>
+      <span>bd@intentengine.cn</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("demo-code").addEventListener("click", function () {
+    var input = document.getElementById("code");
+    input.value = this.textContent.trim();
+    input.focus();
+  });
+</script>
+</body>
+</html>
