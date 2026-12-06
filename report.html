@@ -34,17 +34,25 @@
           <label for="code">PASSPORT CODE</label>
           <input id="code" name="code" class="verify-input" maxlength="32" placeholder="32-character Passport Code" autocomplete="off" required />
           <button type="submit" class="btn-verify">View Vehicle Report</button>
-          <div class="verify-hint">Sample: <code id="demo-code">VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA</code></div>
+          <div class="verify-hint">Sample: <code id="demo-code">VPASSDEMSAMPLE2A26AAAAAAAAAAAAAA</code></div>
         </form>
       </div>
     </div>
   </section>
 
-  <!-- Not found state -->
+  <!-- Invalid passport code state -->
   <section class="section" id="notfound-state" style="display:none;">
     <div class="wrap notfound">
-      <h2>Report not found</h2>
-      <p style="color: var(--ink-2);">This Passport Code does not match any issued report.<br />Check the code with your exporter — codes are 32 characters, letters and digits only.</p>
+      <div style="width:72px;height:72px;border-radius:50%;background:#f9eae5;color:#b3402a;display:grid;place-items:center;font-size:34px;font-weight:700;margin:0 auto 18px;border:2px solid #b3402a;">✕</div>
+      <h2 style="font-size:30px;color:#b3402a;">Passport Code Invalid · 护照码无效</h2>
+      <p style="color: var(--ink-2); max-width: 560px; margin: 10px auto 0;">
+        <span id="invalid-reason">This passport code does not match any issued report.</span><br />
+        Passport codes are exactly <strong>32 characters</strong> (letters &amp; digits, no I / O / 0 / 1). If you believe this code was issued, ask your exporter to re-send it — codes may also have been revoked.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:22px;">
+        <button id="btn-retry" class="btn-verify" style="width:auto;padding:12px 26px;background:#10233d;">← Try another code</button>
+        <button id="btn-sample" class="btn-verify" style="width:auto;padding:12px 26px;">Load sample report</button>
+      </div>
     </div>
   </section>
 
@@ -71,8 +79,8 @@
  * the public payload is strictly whitelisted and VIN-masked.
  */
 var DEMO_REPORTS = {
-  VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA: {
-    passportCode: "VPASSDEMOSAMPLE2026AAAAAAAAAAAAAAAA",
+  VPASSDEMSAMPLE2A26AAAAAAAAAAAAAA: {
+    passportCode: "VPASSDEMSAMPLE2A26AAAAAAAAAAAAAA",
     issuedOn: "2026-12-03",
     vehicle: {
       make: "Toyota",
@@ -216,7 +224,7 @@ function renderReport(r) {
 
   html += "</div>";
 
-  html += '<div class="card" style="margin-top: 18px;"><h3>Export &amp; Shipping Milestones</h3>" +
+  html += '<div class="card" style="margin-top: 18px;"><h3>Export &amp; Shipping Milestones</h3>' +
     r.milestones.map(function (m) {
       return kv(m.month + " · " + m.stage, tierTag(m.trust));
     }).join("") +
@@ -228,6 +236,7 @@ function renderReport(r) {
 function init() {
   var params = new URLSearchParams(window.location.search);
   var code = (params.get("code") || "").trim().toUpperCase();
+  var FORMAT_RE = /^[A-HJ-NP-Z2-9]{32}$/;
   var searchState = document.getElementById("search-state");
   var notfoundState = document.getElementById("notfound-state");
   var reportState = document.getElementById("report-state");
@@ -236,13 +245,31 @@ function init() {
     document.getElementById("code").value = this.textContent.trim();
   });
 
+  document.getElementById("btn-retry").addEventListener("click", function () {
+    window.location.href = window.location.pathname;
+  });
+  document.getElementById("btn-sample").addEventListener("click", function () {
+    window.location.search = "?code=" + encodeURIComponent("VPASSDEMSAMPLE2A26AAAAAAAAAAAAAA");
+  });
+
   if (!code) {
     searchState.style.display = "block";
     return;
   }
 
+  // 格式预校验：位数/字符集不对，直接判无效并说明原因
+  if (!FORMAT_RE.test(code)) {
+    document.getElementById("invalid-reason").textContent =
+      "Input is not a valid passport code format (expected 32 characters, letters and digits, no I / O / 0 / 1).";
+    searchState.style.display = "none";
+    notfoundState.style.display = "block";
+    return;
+  }
+
   var report = DEMO_REPORTS[code];
   if (!report) {
+    document.getElementById("invalid-reason").textContent =
+      "Passport code “" + code + "” does not match any issued report.";
     searchState.style.display = "none";
     notfoundState.style.display = "block";
     return;
