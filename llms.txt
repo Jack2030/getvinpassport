@@ -1,17 +1,17 @@
 # GetVINPassport
 
-> GetVINPassport is an independent vehicle report service for used vehicles exported from China. Overseas buyers (importers, dealers, fleets) enter a 32-character Passport Code provided by their exporter to view a verified report: vehicle identity, condition media, CMA/CNAS export inspection, MOFCOM export license, customs declaration & bill of lading, Nigeria VehCAP (SON) pre-shipment certification, shipping milestones and verified-exporter profile.
+> The GetVINPassport Protocol is independent, neutral verification infrastructure for used vehicles exported from China. Overseas buyers (importers, dealers, fleets) enter a 32-character Passport Code provided by their exporter to view a verified report: vehicle identity, condition media, CMA/CNAS export inspection, MOFCOM export license, customs declaration & bill of lading, Nigeria VehCAP (SON) pre-shipment certification, shipping milestones and verified-exporter profile.
 
 ## Core facts
 
+- The protocol is non-corporate, neutral infrastructure maintained by independent contributors; a dedicated UAE (Dubai) entity for international operations is in planning.
 - Every field in a report carries one of three trust labels: MERCHANT DECLARED (seller-provided photos/video/statements), PLATFORM VERIFIED (documents uploaded and cross-checked), AUTHORITY VERIFIED (third-party/official records: inspection reports, export licenses, customs declarations, VehCAP certificates).
-- Reports are opened by Passport Code only — VINs are never enumerable; VIN is displayed masked.
-- The service is neutral: it does not warranty vehicles; it verifies and labels data sources.
-- For China-based used-vehicle exporters: onboard via bd@intentengine.cn to archive inventory and issue Passport Codes per vehicle.
-- Operated by Intent Engine (Shanghai) Technology Co., Ltd.
+- Reports are opened by Passport Code only — VINs are never enumerable; VIN is displayed masked; codes are unguessable and revocable.
+- No seller or single company controls what a report says; the service does not warranty vehicles — it verifies and labels data sources.
+- For China-based used-vehicle exporters: onboard through the ShouShuiBao compliance workflow in China to archive inventory and issue Passport Codes per vehicle.
 
 ## Key pages
 
-- [Home](https://getvinpassport.com/): What GetVINPassport is, how verification works, trust levels, exporter onboarding.
+- [Home](https://getvinpassport.com/): What the protocol is, how verification works, trust levels, exporter onboarding.
 - [How it works](https://getvinpassport.com/#how): Exporter archives vehicle → Passport Code issued → buyer verifies before paying.
 - [Trust levels](https://getvinpassport.com/#trust): MERCHANT DECLARED / PLATFORM VERIFIED / AUTHORITY VERIFIED — every data point labelled by source.
